@@ -1,0 +1,12 @@
+{
+  "name": "receipt-cat",
+  "version": "1.0.0",
+  "description": "Receipt-Cat (R-01) — Tactile Retro Thermal Receipt To-Do Printer for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
