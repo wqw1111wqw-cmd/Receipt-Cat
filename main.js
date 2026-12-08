@@ -50,6 +50,7 @@ function createWindow() {
 
   mainWindow = new BrowserWindow({
     title: '',
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     x,
     y,
     width: winW,
@@ -74,7 +75,10 @@ function createWindow() {
 
 function createTray() {
   try {
-    const icon = nativeImage.createEmpty();
+    const iconPath = path.join(__dirname, 'assets', 'icon.png');
+    const icon = fs.existsSync(iconPath)
+      ? nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 })
+      : nativeImage.createEmpty();
     tray = new Tray(icon);
     tray.setToolTip('Receipt-Cat (R-01) 复古热敏小票待办机');
     const setTheme = (theme) => {
