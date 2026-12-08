@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- RETRO THERMAL PRINTER BODY (R-01) -->
+    <div id="printerBody" class="printer-body">
+      <!-- Internal transparent gears (visible in CLEAR Explorer theme) -->
+      <div class="internal-gears" aria-hidden="true">
+        <svg class="gear gear-lg" viewBox="0 0 100 100">
+          <path d="M44 6h12l3 10a34 34 0 0 1 9 4l9-6 8 8-6 9a34 34 0 0 1 4 9l10 3v12l-10 3a34 34 0 0 1-4 9l6 9-8 8-9-6a34 34 0 0 1-9 4l-3 10H44l-3-10a34 34 0 0 1-9-4l-9 6-8-8 6-9a34 34 0 0 1-4-9L7 56V44l10-3a34 34 0 0 1 4-9l-6-9 8-8 9 6a34 34 0 0 1 9-4z"/>
+          <circle cx="50" cy="50" r="18" class="gear-hole"/>
+        </svg>
+        <svg class="gear gear-sm" viewBox="0 0 100 100">
+          <path d="M43 8h14l3 11a30 30 0 0 1 8 4l10-6 9 9-6 10a30 30 0 0 1 4 8l11 3v14l-11 3a30 30 0 0 1-4 8l6 10-9 9-10-6a30 30 0 0 1-8 4l-3 11H43l-3-11a30 30 0 0 1-8-4l-10 6-9-9 6-10a30 30 0 0 1-4-8L4 61V47l11-3a30 30 0 0 1 4-8l-6-10 9-9 10 6a30 30 0 0 1 8-4z"/>
+          <circle cx="50" cy="50" r="16" class="gear-hole"/>
+        </svg>
+        <div class="pcb-trace"></div>
+      </div>
+
+      <!-- Four industrial Phillips screws -->
+      <span class="screw tl"></span>
+      <span class="screw tr"></span>
+      <span class="screw bl"></span>
+      <span class="screw br"></span>
+
+      <!-- Top Header (Draggable handle) -->
+      <div id="dragHandle" class="top-row">
+        <div class="left-ctrl">
+          <button id="btnThemeKnob" class="metal-knob" title="旋转切换机身：奶油白 / 曜石黑 / 透明探索版">
+            <span class="knob-dot"></span>
+          </button>
+          <span class="model-code">R-01</span>
+          <span id="themeBadge" class="theme-badge">CREAM</span>
+        </div>
+        <div class="right-ctrl">
+          <button id="btnSound" class="mini-hw-btn" title="开关 ASMR 音效">🔊</button>
+          <button id="btnQuit" class="mini-hw-btn" title="关闭">✕</button>
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retro Dark OLED Display -->
+      <div class="oled-bezel">
+        <div class="oled-screen">
+          <div class="oled-top">
+            <span class="oled-status"><i id="oledLed" class="oled-led"></i><span id="oledStateTxt">READY</span></span>
+            <span id="oledCounter" class="oled-num">#042</span>
+          </div>
+          <div id="oledMainTxt" class="oled-main">待办 1/3 · 输入后回车打印</div>
+        </div>
+      </div>
+
+      <!-- Tactile Input & Orange Mechanical PRINT Key -->
+      <div class="input-deck">
+        <input id="todoInput" class="retro-input" type="text" maxlength="46" placeholder="输入今日待办，回车吐小票..." />
+        <button id="btnPrint" class="mech-key key-orange" title="打印到热敏小票">
+          <span>打印</span>
+        </button>
+      </div>
+
+      <!-- Metal Serrated Paper Exit Slot -->
+      <div class="paper-slot">
+        <div class="slot-teeth"></div>
+      </div>
+    </div>
+
+    <!-- REALISTIC THERMAL PAPER RECEIPT HANGING OUT OF SLOT -->
+    <div id="receiptWrap" class="receipt-wrap">
+      <div id="receiptPaper" class="receipt-paper">
+        <div class="receipt-head">
+          <div class="receipt-brand">RECEIPT-CAT · R-01</div>
+          <div id="receiptMeta" class="receipt-meta">2026-12-08  #042</div>
+        </div>
+        <div class="receipt-dash"></div>
+        <div id="todoList" class="todo-list"></div>
+        <div class="receipt-dash"></div>
+        <div class="receipt-summary">
+          <span id="receiptStat">已完成 1 / 3</span>
+          <span class="receipt-hint">点击待办红笔划掉</span>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="receipt-actions">
+          <button id="btnSavePng" class="paper-btn" title="保存小票图片到桌面">存图</button>
+          <button id="btnTear" class="paper-btn danger" title="撕下当前小票归档">✂ 撕下收工</button>
+        </div>
+        <div class="zig-zag-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
